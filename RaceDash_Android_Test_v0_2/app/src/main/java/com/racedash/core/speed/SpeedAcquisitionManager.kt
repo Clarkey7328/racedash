@@ -44,7 +44,7 @@ class SpeedAcquisitionManager(initialCalibrationFactor: Double = 1.0) {
         val ecu = ecuKph?.takeIf { it in 0.0..300.0 && fresh(ecuTimestampMs, 2000) }
         val gps = gpsKph?.takeIf { it in 0.0..300.0 && fresh(gpsTimestampMs, 3000) }
         val ssm = ssmKph?.takeIf { it in 0.0..300.0 && fresh(ssmTimestampMs, 2000) }
-        val abs = absWheelSpeedsKph.filter { it in 0.0..300.0 }
+        val absSpeed = absWheelSpeedsKph.filter { it in 0.0..300.0 }
             .takeIf { it.isNotEmpty() && fresh(absTimestampMs, 2000) }?.average()
 
         if (ecu != null && gps != null && gpsAccuracyM != null && gpsAccuracyM <= 5.0 &&
@@ -72,7 +72,7 @@ class SpeedAcquisitionManager(initialCalibrationFactor: Double = 1.0) {
         val (display, source) = when {
             calibrated != null -> calibrated to SpeedSource.ECU_OBD
             ssm != null -> ssm to SpeedSource.SUBARU_SSM
-            abs != null -> abs to SpeedSource.ABS
+            absSpeed != null -> absSpeed to SpeedSource.ABS
             gps != null -> gps to SpeedSource.GPS
             else -> null to SpeedSource.NONE
         }

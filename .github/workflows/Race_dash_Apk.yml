@@ -1,4 +1,4 @@
-#name: Build Race Dash Android APK
+name: Build Race Dash Android APK
 
 on:
   workflow_dispatch:
@@ -7,13 +7,8 @@ on:
       - main
       - master
     paths:
-      - '**/*.gradle'
-      - '**/*.gradle.kts'
-      - '**/*.kt'
-      - '**/*.xml'
-      - 'gradle.properties'
-      - 'gradle/**'
-      - '.github/workflows/android-apk.yml'
+      - 'RaceDash_Android_Test_v0_2/**'
+      - '.github/workflows/Race_dash_Apk.yml'
 
 permissions:
   contents: read
@@ -52,21 +47,17 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build Race Dash debug APK
-        run: gradle --no-daemon clean :app:assembleDebug
+        working-directory: RaceDash_Android_Test_v0_2
+        run: gradle --no-daemon clean assembleDebug
 
       - name: Verify APK was created
+        working-directory: RaceDash_Android_Test_v0_2
         run: test -s app/build/outputs/apk/debug/app-debug.apk
 
       - name: Upload Race Dash APK
         uses: actions/upload-artifact@v4
         with:
           name: RaceDash-debug-apk
-          path: app/build/outputs/apk/debug/app-debug.apk
+          path: RaceDash_Android_Test_v0_2/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 90
-
-      # Runs a set of commands using the runners shell
-      - name: Run a multi-line script
-        run: |
-          echo Add other actions to build,
-          echo test, and deploy your project.

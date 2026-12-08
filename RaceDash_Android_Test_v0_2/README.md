@@ -19,6 +19,10 @@ Open this folder in Android Studio (Giraffe or newer), allow Gradle sync, then u
 
 Requires Android SDK Platform 35 and JDK 17. On Android 12+ the app requests BLUETOOTH_CONNECT permission. The ELM327 must already be paired in Android Bluetooth settings.
 
+## Download an APK from GitHub Actions
+
+The `Build Race Dash Android APK` workflow runs when Android project files are pushed to `main` or `master`. You can also start it manually from the repository's **Actions** tab by selecting the workflow and choosing **Run workflow**. When it completes, open that run, scroll to **Artifacts**, and download `RaceDash-debug-apk`. Install `app-debug.apk` on an Android device to test; Android may ask you to allow installation from the app used to open the download. This is a debug build intended for testing, not a Play Store release.
+
 ## Important test notes
 - This is source code, not a precompiled APK.
 - The code has not been compiled or tested against a physical ELM327 in this environment.
